@@ -2,6 +2,13 @@
 
 A SailPoint IdentityIQ plugin that helps administrators review uncorrelated (orphan) accounts per application, identify the closest matching identities using configurable matching logic, and either directly correlate the account or route it to the line manager for review and approval.
 
+## Latest Release
+
+Latest version: `v1.0.0`
+
+Download the installable IdentityIQ plugin ZIP from the GitHub Releases page:
+https://github.com/ameeeetster/identityiq-account-correlation-assistant-plugin/releases
+
 ## Problem it solves
 
 When IdentityIQ aggregates accounts from connected systems (Active Directory, ServiceNow, Azure AD, JDBC, LDAP, SCIM, etc.), most accounts are automatically correlated to the right identity. Some are not - the system cannot determine who they belong to. These **uncorrelated accounts** are a governance risk: they escape access reviews, nobody owns them, and auditors flag them.
