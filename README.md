@@ -2,9 +2,10 @@
 
 A SailPoint IdentityIQ plugin that helps administrators review uncorrelated (orphan) accounts per application, identify the closest matching identities using configurable matching logic, and either directly correlate the account or route it to the line manager for review and approval.
 
+
 ## Latest Release
 
-Latest version: `v1.0.0`
+Latest version: `v2.0.0`
 
 Download the installable IdentityIQ plugin ZIP from the GitHub Releases page:
 https://github.com/ameeeetster/identityiq-account-correlation-assistant-plugin/releases
@@ -21,10 +22,15 @@ This plugin turns that clean-up from a slow, manual, error-prone task into a gui
 - **Weighted fuzzy matching** - automatically suggests the most likely identity owner using configurable signals (email, username, employee ID, display name, first/last name, department, manager, company)
 - **Confidence scoring** - each suggestion gets a 0-100 score with a High/Medium/Low label so reviewers know how strong the evidence is
 - **Direct correlation** - for confident matches, an admin can link the account immediately
-- **Manager approval workflow** - for weaker or sensitive matches, route to the identity's line manager for review before linking
+- **3-way approval routing** - route approvals to the line manager, the matched identity, or both (identity confirms first, then manager approves)
+- **Manager chain walk** - if the manager is inactive/leaver, the approval escalates up to 2 levels to the grandmanager; falls back to a configurable workgroup, then spadmin
+- **Configurable fallback workgroup** - when no valid manager is found, approval routes to a configurable workgroup (default: ServiceAccount-Approvers, auto-created on install)
 - **Full audit trail** - every correlation, approval request, and rejection is recorded as a native IIQ AuditEvent with the server-verified score and justification
 - **Service / admin / test account detection** - flags non-human, privileged, and test accounts so they are not accidentally matched to people
+- **Batched candidate queries** - scan uses bulk `Filter.in()` queries (chunks of 50) to pre-load candidates for all orphans at once, reducing per-orphan query overhead at scale
+- **Inactive identity badge** - matched identities flagged as inactive/leaver show a visual warning in the results table
 - **Chunked scanning with progress** - handles large applications (thousands of orphans) without freezing the browser or timing out
+- **HTML email templates** - styled table-based emails with coloured confidence badges and deep-link Review buttons (Approve/Decline go directly to the work item)
 - **Paged results table** - items per page selector, numbered page navigation, filters, CSV export
 - **Clickable identity links** - matched identity names link directly to the identity page in IIQ
 - **Role-based access** - two rights control who can view (scan) and who can correlate/approve
@@ -36,7 +42,7 @@ This plugin turns that clean-up from a slow, manual, error-prone task into a gui
 
 ## Installation
 
-1. Download `OrphanCorrelatorPlugin.zip` from the `/dist/` folder
+1. Download `identityiq-account-correlation-assistant-plugin-2.0.0.zip` from the `/dist/` folder
 2. Log in to IdentityIQ as a System Administrator
 3. Navigate to **Gear icon > Plugins > New**
 4. Upload the zip file
@@ -72,11 +78,11 @@ The engine compares each orphan account's attributes against correlated identiti
 | First + last name | 5 | Individual name components |
 | Organisation | 5 | Manager, department, company alignment |
 
-Penalties reduce the score for risky signals: employee-ID conflict (-40), inactive identity (-30), service account (-25), admin account (-20), test account (-15), no strong identifier (-10).
+Penalties reduce the score for risky signals: employee-ID conflict (-40), service account (-25), admin account (-20), test account (-15), no strong identifier (-10). Inactive identity status is surfaced as a UI warning badge (not a score penalty) so reviewers see it without distorting the match quality signal.
 
-Safeguards: thin-evidence floor caps weak matches; username-only matches are capped below High; near-ties are flagged Ambiguous for human review.
+Safeguards: thin-evidence floor caps weak matches at matchThreshold-5; single-signal matches are capped at 94; username-only matches are capped below High; near-ties are flagged Ambiguous for human review. Employee ID comparison supports padding tolerance (leading-zero normalisation).
 
-Fuzzy similarity uses Jaro-Winkler, Levenshtein ratio, and token-set matching - all implemented in-house with no external dependencies.
+Fuzzy similarity uses Jaro-Winkler, Levenshtein ratio, and token-set matching - all implemented in-house with no external dependencies. Nickname canonicalisation (~70 common names) and diacritics stripping (ł, ø, ß, æ, etc.) improve cross-system name matching.
 
 ## Security
 
