@@ -5,7 +5,7 @@ A SailPoint IdentityIQ plugin that helps administrators review uncorrelated (orp
 
 ## Latest Release
 
-Latest version: `v2.0.0`
+Latest version: `v2.0.2`
 
 Download the installable IdentityIQ plugin ZIP from the GitHub Releases page:
 https://github.com/ameeeetster/identityiq-account-correlation-assistant-plugin/releases
@@ -36,13 +36,9 @@ This plugin turns that clean-up from a slow, manual, error-prone task into a gui
 - **Role-based access** - two rights control who can view (scan) and who can correlate/approve
 - **Environment-portable** - no hardcoded hosts, no custom DB tables, no external libraries; works on any IIQ 8.1+ deployment
 
-## Screenshots
-
-*(Add screenshots to `/docs/screenshots/` showing: landing page, scan results, correlation confirmation, manager approval email, audit search)*
-
 ## Installation
 
-1. Download `identityiq-account-correlation-assistant-plugin-2.0.0.zip` from the `/dist/` folder
+1. Download `identityiq-account-correlation-assistant-plugin-2.0.2.zip` from the [Releases page](../../releases/latest)
 2. Log in to IdentityIQ as a System Administrator
 3. Navigate to **Gear icon > Plugins > New**
 4. Upload the zip file
@@ -50,7 +46,8 @@ This plugin turns that clean-up from a slow, manual, error-prone task into a gui
 6. Hard refresh the browser (Ctrl+F5)
 7. Click the correlation icon in the top navigation bar
 
-For detailed installation steps, see [Deployment Guide](docs/01_Deployment_Guide.docx).
+For detailed installation steps, see the [Installation Guide](docs/installation.md).
+For tuning and settings, see the [Configuration Guide](docs/configuration.md).
 
 ## Configuration
 
@@ -118,13 +115,13 @@ Fuzzy similarity uses Jaro-Winkler, Levenshtein ratio, and token-set matching - 
 
 ```
 /manifest.xml              Plugin manifest
-/lib/OrphanCorrelator.jar  Compiled plugin classes
+/lib/OrphanCorrelator.jar  Compiled plugin JAR - produced by 'ant package'; NOT committed to git (ships inside the release zip)
 /src/                      Java source (REST resource, scoring engine, string matching)
-/import/install/           Bundled IIQ objects (workflow, email templates, rights/capability)
+/import/install/           Bundled IIQ objects (workflow, supporting rule, email templates, rights/capability, workgroup)
 /ui/                       AngularJS UI (page, controller, stylesheet, nav snippet)
-/ui/js/lib/angular.min.js  Bundled AngularJS 1.8.0 (self-contained - no host dependency)
-/dist/                     Installable plugin zip
-/docs/                     Deployment, Functional, and Technical guides (Word)
+/ui/js/lib/angular.min.js  Bundled AngularJS 1.8.3, MIT (self-contained - no host dependency)
+/docs/                     Installation and Configuration guides (Markdown)
+/THIRD-PARTY-NOTICES       Licences for bundled third-party front-end libraries
 /LICENSE                   MIT License
 /README.md                 This file
 /CHANGELOG.md              Version history
