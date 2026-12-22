@@ -1,13 +1,11 @@
-# Build artifacts (the plugin JAR is produced by 'ant package' and shipped in the
-# release zip - it is intentionally NOT committed to the repo)
+# Build output. The jar is built by 'ant package' and ships in the release zip
 *.class
 *.jar
 build/
 dist/
 
-# Session-internal working files - not part of the published repo
-HANDOFF-DJ2.md
-HANDOFF-TO-CLAUDE-CHAT.md
+# Local notes
+HANDOFF-*.md
 SAILPOINT-REVIEW-RESPONSE.md
 
 # IDE
